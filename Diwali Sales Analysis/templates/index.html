@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwali Sales Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Full-page background */
+        body {
+            background-image: url("{{ url_for('static', filename='diwali_background.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Dashboard Title */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Button Container */
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+
+        .left-buttons, .right-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .left-buttons {
+            width: 50%;
+        }
+
+        .right-buttons {
+            width: 40%;
+            align-items: flex-end;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px;
+            background-color: rgba(255, 152, 0, 0.9);
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: rgba(230, 137, 0, 0.9);
+        }
+
+        /* Graphs */
+        .graphs-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 1000px;
+        }
+
+        .graph {
+            width: 45%;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Diwali Sales Dashboard 🎇</h1>
+
+    <!-- Buttons Section -->
+    <div class="button-container">
+        <div class="left-buttons">
+            <a href="{{ url_for('visualizations') }}" class="btn">View All Visualizations</a>
+            <a href="{{ url_for('product_category') }}" class="btn">Product Category Distribution</a>
+            <a href="{{ url_for('amount_distribution') }}" class="btn">Amount Distribution</a>
+            <a href="{{ url_for('orders_vs_amount') }}" class="btn">Orders vs Amount</a>
+            <a href="{{ url_for('total_amount_by_age') }}" class="btn">Total Amount by Age</a>
+            <a href="{{ url_for('correlation_heatmap') }}" class="btn">Correlation Heatmap</a>
+            <a href="{{ url_for('gender_distribution') }}" class="btn">Gender Distribution</a>
+        </div>
+
+        <div class="right-buttons">
+            <a href="{{ url_for('missing') }}" class="btn">Show Missing Values</a>
+            <a href="{{ url_for('head') }}" class="btn">Show First Five Rows</a>
+        </div>
+    </div>
+
+    <!-- Graphs Section -->
+    <div class="graphs-container">
+        {% for graph_name, graph_html in graphs %}
+            <div class="graph">
+                <h3>{{ graph_name }}</h3>
+                {{ graph_html|safe }}
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

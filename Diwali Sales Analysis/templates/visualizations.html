@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Data Visualizations</h1>
+    
+    <!-- Loop through the graphs and render them dynamically -->
+    {% for graph in graphs %}
+        <h3>{{ graph[0] }}</h3>
+        <div>{{ graph[1] | safe }}</div>
+    {% endfor %}
+    
+    <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+</body>
+</html>
